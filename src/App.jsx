@@ -167,10 +167,10 @@ My experience ranges from low-level hardware programming to high-level software 
   ],
   // ── ADD NEW FOLDERS HERE — one object per folder ──────────────────────────
   // Fields: id, icon, name, sub, count, color ("g"|"t"), thumb (FolderThumb kind), tags[], items[]
-  // To use a real image instead of SVG: add thumbUrl:"/path/to/img.jpg" — FolderThumb renders it automatically
+  // To use a real image instead of SVG: add thumbUrl:"/path/to/thumbs/img.jpg" — FolderThumb renders it automatically
   creativeFolders: [
     {id:"japan2025",icon:"▲",name:"JAPAN TRIP 2025",sub:"TRAVEL // SUMMER CAPTURE",count:144,color:"t",thumb:"japan2025",
-     thumbUrl:"/Japan2025/IMG_3089.JPG",
+     thumbUrl:"/Japan2025/thumbs/IMG_3089.JPG",
      tags:["JAPAN","TOKYO","2025","TRAVEL"],
      items:[
        {label:"0540F4CE",kind:"PHOTO",url:"/Japan2025/0540F4CE-3F21-4FE4-AED3-AB51C381BA09.jpg"},
@@ -319,7 +319,7 @@ My experience ranges from low-level hardware programming to high-level software 
        {label:"IMG_6335",kind:"VIDEO",url:"/Japan2025/IMG_6335.MOV"},
      ]},
     {id:"beah-vb-2025",icon:"◉",name:"BEACH VOLLEYBALL // PROVINCIALS",sub:"SPORT // SPRING 2025",count:12,color:"g",thumb:"beah-vb-2025",
-     thumbUrl:"/BeahVolleyballProvincals2025/IMG_4759.JPG",
+     thumbUrl:"/BeahVolleyballProvincals2025/thumbs/IMG_4759.JPG",
      tags:["VOLLEYBALL","BEAH","PROVINCIALS","2025"],
      items:[
        {label:"41888BAC",kind:"PHOTO",url:"/BeahVolleyballProvincals2025/41888BAC-C779-4510-88E8-B423546AF66F.jpg"},
@@ -336,7 +336,7 @@ My experience ranges from low-level hardware programming to high-level software 
        {label:"IMG_4767",kind:"PHOTO",url:"/BeahVolleyballProvincals2025/IMG_4767.JPG"},
      ]},
     {id:"bealby-toronto",icon:"◇",name:"BEALBY POINT // TORONTO",sub:"CONCERTS // RIVOILI SHOW",count:25,color:"t",thumb:"bealby-toronto",
-     thumbUrl:"/BealbyPointRivoiliTorontoShow/cachedImage.png",
+     thumbUrl:"/BealbyPointRivoiliTorontoShow/thumbs/cachedImage.png",
      tags:["BEALBY POINT","RIVOILI","TORONTO","CONCERT"],
      items:[
        {label:"cachedImage",   kind:"PHOTO",url:"/BealbyPointRivoiliTorontoShow/cachedImage.png"},
@@ -366,7 +366,7 @@ My experience ranges from low-level hardware programming to high-level software 
        {label:"cachedVideo+1", kind:"VIDEO",url:"/BealbyPointRivoiliTorontoShow/cachedVideo+1.mp4"},
      ]},
     {id:"chromakopia",icon:"▣",name:"CHROMAKOPIA 2025",sub:"CONCERT // LIVE CAPTURE",count:30,color:"g",thumb:"chromakopia",
-     thumbUrl:"/Chromakopia2025/IMG_4545.JPG",
+     thumbUrl:"/Chromakopia2025/thumbs/IMG_4545.JPG",
      tags:["CHROMAKOPIA","CONCERT","2025","MUSIC"],
      items:[
        {label:"IMG_4545",kind:"PHOTO",url:"/Chromakopia2025/IMG_4545.JPG"},
@@ -401,7 +401,7 @@ My experience ranges from low-level hardware programming to high-level software 
        {label:"IMG_4681",kind:"PHOTO",url:"/Chromakopia2025/IMG_4681.JPG"},
      ]},
     {id:"comicon2026",icon:"◆",name:"COMICON 2026",sub:"EVENTS // SPRING 2026",count:21,color:"t",thumb:"comicon2026",
-     thumbUrl:"/Comicon2026/17B93250-1F72-4466-B1C4-95CCE46CBF0D.jpg",
+     thumbUrl:"/Comicon2026/thumbs/17B93250-1F72-4466-B1C4-95CCE46CBF0D.jpg",
      tags:["COMICON","COSPLAY","2026","EVENTS"],
      items:[
        {label:"17B93250",    kind:"PHOTO",url:"/Comicon2026/17B93250-1F72-4466-B1C4-95CCE46CBF0D.jpg"},
@@ -427,7 +427,7 @@ My experience ranges from low-level hardware programming to high-level software 
        {label:"IMG_5448",    kind:"PHOTO",url:"/Comicon2026/IMG_5448.JPG"},
      ]},
     {id:"kaboom-vb-2025",icon:"▤",name:"FALL KABOOM TOURNEY",sub:"SPORT // TOURNAMENT 2025",count:8,color:"g",thumb:"kaboom-vb-2025",
-     thumbUrl:"/FallKaboomVolleyballTourney2025/IMG_5031.JPG",
+     thumbUrl:"/FallKaboomVolleyballTourney2025/thumbs/IMG_5031.JPG",
      tags:["VOLLEYBALL","KABOOM","TOURNEY","2025"],
      items:[
        {label:"IMG_5016",kind:"PHOTO",url:"/FallKaboomVolleyballTourney2025/IMG_5016.JPG"},
@@ -440,7 +440,7 @@ My experience ranges from low-level hardware programming to high-level software 
        {label:"IMG_5035",kind:"PHOTO",url:"/FallKaboomVolleyballTourney2025/IMG_5035.JPG"},
      ]},
     {id:"japan2026",icon:"▲", name:"JAPAN TRIP 2026",  sub:"TRAVEL // SPRING CAPTURE",  count:43, color:"g", thumb:"japan2026",
-     thumbUrl:"/Japan2026Pics/IMG_1759.jpg",
+     thumbUrl:"/Japan2026Pics/thumbs/IMG_1759.jpg",
      tags:["JAPAN","TOKYO","2026","SPRING"],
      items:[
        {label:"IMG_1001",kind:"PHOTO",url:"/Japan2026Pics/IMG_1001.jpg"},
