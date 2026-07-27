@@ -759,13 +759,8 @@ const ResumeModal=({resume,onClose})=>{
               onMouseEnter={sndNav}>
               [ DOWNLOAD PDF ]
             </a>
-            <button onClick={doClose}
-              style={{background:'none',border:'1px solid var(--bd)',color:'var(--g)',
-                fontFamily:"'VT323',monospace",fontSize:'18px',padding:'5px 14px',cursor:'none',
-                transition:'all .15s',letterSpacing:'1px'}}
-              onMouseEnter={e=>{e.currentTarget.style.borderColor='var(--g)';e.currentTarget.style.background='var(--g2)'}}
-              onMouseLeave={e=>{e.currentTarget.style.borderColor='var(--bd)';e.currentTarget.style.background='none'}}>
-              [ X ]
+            <button className="exit-btn" onClick={doClose} onMouseEnter={sndNav}>
+              <span className="exit-x">✕</span>EXIT
             </button>
           </div>
         </div>
@@ -1260,7 +1255,7 @@ const CreativeArchive=({onClose})=>{
           {folder&&(
             <button className="ca-back-btn" onClick={()=>{setFolder(null);sndBack();}} onMouseEnter={sndNav}>[ ← BACK ]</button>
           )}
-          <button className="ca-back-btn" onClick={doClose} onMouseEnter={sndNav}>[ ESC // EXIT ]</button>
+          <button className="exit-btn" onClick={doClose} onMouseEnter={sndNav}><span className="exit-x">✕</span>EXIT</button>
         </div>
       </div>
 
@@ -1626,11 +1621,8 @@ const ContentOverlay=({secId,onClose})=>{
               </div>
             </div>
           </div>
-          <button onClick={doClose}
-            style={{background:'none',border:'1px solid var(--bd)',color:'var(--g)',fontFamily:"'VT323',monospace",fontSize:'18px',padding:'4px 12px',cursor:'none',transition:'all .15s'}}
-            onMouseEnter={e=>{e.currentTarget.style.borderColor='var(--g)';e.currentTarget.style.background='var(--g2)'}}
-            onMouseLeave={e=>{e.currentTarget.style.borderColor='var(--bd)';e.currentTarget.style.background='none'}}>
-            [ ESC ]
+          <button className="exit-btn" onClick={doClose} onMouseEnter={sndNav}>
+            <span className="exit-x">✕</span>EXIT
           </button>
         </div>
         <div className="ov-body">{SCREEN_MAP[secId]}</div>

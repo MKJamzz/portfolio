@@ -7,6 +7,7 @@
   --g2:rgba(0,255,136,.1);--t2:rgba(0,212,212,.1);
   --bg:#040806;--pb:#080e0a;--bd:#1e3828;
   --dm:#5aaa80;--vd:#3a6e52;--scan:.07;
+  --x:#ff3b56;--x2:rgba(255,59,86,.14);
 }
 html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);cursor:none;font-family:'VT323',monospace;color:var(--g)}
 .scanlines{position:fixed;inset:0;pointer-events:none;z-index:9998;background:repeating-linear-gradient(0deg,rgba(0,0,0,var(--scan)) 0px,rgba(0,0,0,var(--scan)) 1px,transparent 1px,transparent 3px)}
@@ -93,3 +94,9 @@ body.creative-open .vignette{opacity:0}
 
 .ca-back-btn{background:none;border:1px solid var(--bd);color:var(--g);font-family:'VT323',monospace;font-size:17px;padding:5px 12px;cursor:none;transition:all .15s;letter-spacing:1px}
 .ca-back-btn:hover{border-color:var(--g);background:var(--g2);box-shadow:0 0 10px rgba(0,255,136,.2)}
+
+.exit-btn{background:none;border:2px solid var(--x);color:var(--x);font-family:'VT323',monospace;
+  font-size:20px;padding:7px 16px 7px 12px;cursor:none;transition:all .15s;letter-spacing:1px;
+  display:inline-flex;align-items:center;gap:8px;text-shadow:0 0 8px rgba(255,59,86,.55)}
+.exit-btn:hover{background:var(--x2);box-shadow:0 0 16px rgba(255,59,86,.4)}
+.exit-btn .exit-x{font-size:23px;line-height:1;font-weight:bold;text-shadow:0 0 10px rgba(255,59,86,.8)}
