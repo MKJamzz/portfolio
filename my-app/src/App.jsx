@@ -711,6 +711,86 @@ const StatBar=({label,val,color='var(--g)'})=>{
 };
 
 // ══════════════════════════════════════════════════════
+// RESUME DATA
+// ══════════════════════════════════════════════════════
+let _openResume=null;
+
+const RESUMES=[
+  {id:'software',label:'SOFTWARE RESUME',sub:'FULL-STACK & GENERAL',       date:'JUNE 29, 2026',filename:'Michael_Whiteman_Software_Resume.pdf', url:'/resumes/Michael_Whiteman___June_29th__Software_Resume.pdf'},
+  {id:'embedded',label:'EMBEDDED RESUME',sub:'EMBEDDED SYSTEMS & HARDWARE',date:'JUNE 29, 2026',filename:'Michael_Whiteman_Embedded_Resume.pdf',url:'/resumes/Michael_Whiteman___June_29th__Embedded_Resume.pdf'},
+];
+
+// ══════════════════════════════════════════════════════
+// RESUME MODAL
+// ══════════════════════════════════════════════════════
+const ResumeModal=({resume,onClose})=>{
+  const [closing,setClosing]=useState(false);
+  const doClose=useCallback(()=>{
+    if(closing)return;
+    setClosing(true);sndBack();
+    setTimeout(onClose,220);
+  },[closing,onClose]);
+  useEffect(()=>{
+    const h=e=>{if(e.key==='Escape')doClose();};
+    window.addEventListener('keydown',h);
+    return()=>window.removeEventListener('keydown',h);
+  },[doClose]);
+  return(
+    <div style={{position:'fixed',inset:0,zIndex:700,display:'flex',alignItems:'center',justifyContent:'center'}}>
+      <div style={{position:'absolute',inset:0,background:'rgba(4,8,6,.92)'}} onClick={doClose}/>
+      <div style={{position:'relative',zIndex:1,width:'min(1000px,90vw)',height:'90vh',background:'var(--pb)',
+        border:'1px solid var(--bd)',display:'flex',flexDirection:'column',
+        animation:closing?'slideOut .22s ease forwards':'contentSlide .2s ease'}}>
+        {/* Header */}
+        <div style={{padding:'14px 20px',borderBottom:'1px solid var(--bd)',display:'flex',alignItems:'center',
+          justifyContent:'space-between',flexShrink:0}}>
+          <div style={{display:'flex',alignItems:'center',gap:'12px'}}>
+            <span className="glowt" style={{fontSize:'24px'}}>▤</span>
+            <div>
+              <div className="px glow" style={{fontSize:'8px',letterSpacing:'1px',marginBottom:'4px'}}>{resume.label}</div>
+              <div style={{fontSize:'15px',color:'var(--vd)',letterSpacing:'1px'}}>LAST UPDATED: {resume.date}</div>
+            </div>
+          </div>
+          <div style={{display:'flex',gap:'10px',alignItems:'center'}}>
+            <a href={resume.url} download={resume.filename}
+              style={{fontSize:'16px',color:'var(--t)',border:'1px solid rgba(0,212,212,.4)',
+                padding:'5px 12px',textDecoration:'none',fontFamily:"'VT323',monospace",
+                background:'rgba(0,212,212,.04)',letterSpacing:'1px'}}
+              onMouseEnter={sndNav}>
+              [ DOWNLOAD PDF ]
+            </a>
+            <button onClick={doClose}
+              style={{background:'none',border:'1px solid var(--bd)',color:'var(--g)',
+                fontFamily:"'VT323',monospace",fontSize:'18px',padding:'5px 14px',cursor:'none',
+                transition:'all .15s',letterSpacing:'1px'}}
+              onMouseEnter={e=>{e.currentTarget.style.borderColor='var(--g)';e.currentTarget.style.background='var(--g2)'}}
+              onMouseLeave={e=>{e.currentTarget.style.borderColor='var(--bd)';e.currentTarget.style.background='none'}}>
+              [ X ]
+            </button>
+          </div>
+        </div>
+        {/* PDF body */}
+        <div style={{flex:1,overflow:'hidden',background:'#111'}}>
+          <object data={resume.url} type="application/pdf" style={{width:'100%',height:'100%',border:'none',display:'block'}}>
+            <div style={{display:'flex',alignItems:'center',justifyContent:'center',height:'100%',flexDirection:'column',gap:'14px',color:'var(--vd)',fontSize:'15px',letterSpacing:'1px'}}>
+              <span style={{fontSize:'28px'}}>▤</span>
+              <span>PDF PREVIEW UNAVAILABLE IN THIS BROWSER</span>
+              <a href={resume.url} download={resume.filename} style={{color:'var(--t)',border:'1px solid var(--t)',padding:'6px 16px',textDecoration:'none',fontFamily:"'VT323',monospace"}}>[ DOWNLOAD TO VIEW ]</a>
+            </div>
+          </object>
+        </div>
+        {/* Footer */}
+        <div style={{padding:'7px 20px',borderTop:'1px solid var(--bd)',flexShrink:0,fontSize:'14px',
+          color:'var(--vd)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+          <span style={{letterSpacing:'1px'}}>{resume.sub}</span>
+          <span>[ <span className="glow">⎋</span> ESC ] CLOSE</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ══════════════════════════════════════════════════════
 // SCREENS
 // ══════════════════════════════════════════════════════
 const CharacterScreen=()=>(
@@ -835,36 +915,68 @@ const LevelsScreen=()=>{
 
 const MapScreen=()=>{
   const [hov,setHov]=useState(null);
+  const [hovResume,setHovResume]=useState(null);
   return(
-    <div style={{height:'100%',padding:'20px',display:'flex',flexDirection:'column',gap:'14px'}} data-screen-label="MAP">
-      <div className="sec-label" style={{flexShrink:0}}><span className="glowt">◇</span> COMMUNICATION CHANNELS</div>
-      <div style={{flexShrink:0,border:'1px solid var(--bd)',background:'var(--bg)',padding:'12px',fontFamily:'monospace',fontSize:'11px',color:'var(--vd)',lineHeight:'1.7',position:'relative',overflow:'hidden'}}>
-        <div style={{position:'absolute',inset:0,backgroundImage:'linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px)',backgroundSize:'26px 26px',opacity:.4}}/>
-        <div style={{position:'relative',display:'grid',gridTemplateColumns:'1fr 1fr',gap:'2px 20px',fontSize:'14px',lineHeight:'1.9'}}>
-          <div><span className="glow">◉</span> <span style={{color:'var(--vd)'}}>LOCATION</span> <span style={{color:'var(--dm)'}}>WATERLOO, ON</span></div>
-          <div><span className="glow">◈</span> <span style={{color:'var(--vd)'}}>TIMEZONE</span> <span style={{color:'var(--dm)'}}>UTC-5</span></div>
-          <div><span className="glow">◇</span> <span style={{color:'var(--vd)'}}>SCHOOL</span> <span style={{color:'var(--dm)'}}>U. WATERLOO</span></div>
-          <div><span className="glow">●</span> <span style={{color:'var(--vd)'}}>STATUS</span> <span className="glowt" style={{animation:'pulse 2.5s infinite'}}>OPEN TO WORK</span></div>
+    <div className="sy" style={{height:'100%',padding:'20px',display:'flex',flexDirection:'column',gap:'14px'}} data-screen-label="MAP">
+        <div className="sec-label" style={{flexShrink:0}}><span className="glowt">◇</span> COMMUNICATION CHANNELS</div>
+        <div style={{flexShrink:0,border:'1px solid var(--bd)',background:'var(--bg)',padding:'12px',fontFamily:'monospace',fontSize:'11px',color:'var(--vd)',lineHeight:'1.7',position:'relative',overflow:'hidden'}}>
+          <div style={{position:'absolute',inset:0,backgroundImage:'linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px)',backgroundSize:'26px 26px',opacity:.4}}/>
+          <div style={{position:'relative',display:'grid',gridTemplateColumns:'1fr 1fr',gap:'2px 20px',fontSize:'14px',lineHeight:'1.9'}}>
+            <div><span className="glow">◉</span> <span style={{color:'var(--vd)'}}>LOCATION</span> <span style={{color:'var(--dm)'}}>WATERLOO, ON</span></div>
+            <div><span className="glow">◈</span> <span style={{color:'var(--vd)'}}>TIMEZONE</span> <span style={{color:'var(--dm)'}}>UTC-5</span></div>
+            <div><span className="glow">◇</span> <span style={{color:'var(--vd)'}}>SCHOOL</span> <span style={{color:'var(--dm)'}}>U. WATERLOO</span></div>
+            <div><span className="glow">●</span> <span style={{color:'var(--vd)'}}>STATUS</span> <span className="glowt" style={{animation:'pulse 2.5s infinite'}}>OPEN TO WORK</span></div>
+          </div>
         </div>
-      </div>
-      <div style={{flex:1,display:'flex',flexDirection:'column',gap:'9px',justifyContent:'center'}}>
-        {D.socials.map((s,si)=>(
-          <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className="lcard"
-            style={{animation:`staggerUp .3s ${si*80+100}ms ease both`}}
-            onMouseEnter={()=>{sndNav();setHov(s.id)}} onMouseLeave={()=>setHov(null)} onClick={sndSel}>
-            <div style={{width:'38px',height:'38px',borderRadius:'50%',border:`1px solid ${hov===s.id?'var(--t)':'var(--bd)'}`,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,background:'var(--bg)',boxShadow:hov===s.id?'0 0 12px rgba(0,212,212,.3)':undefined,transition:'all .15s'}}>
-              <span style={{fontSize:'20px',color:'var(--t)',textShadow:'0 0 6px var(--t)'}}>{s.icon}</span>
-            </div>
-            <div style={{flex:1,minWidth:0}}>
-              <div style={{fontSize:'12px',color:'var(--vd)',letterSpacing:'1px',marginBottom:'1px'}}>{s.label}</div>
-              <div style={{fontSize:'20px',color:'var(--g)',textShadow:'0 0 5px rgba(0,255,136,.4)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>
-                <DecryptText text={s.val} speed={18} delay={si*80+200}/>
+        <div style={{display:'flex',flexDirection:'column',gap:'9px'}}>
+          {D.socials.map((s,si)=>(
+            <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className="lcard"
+              style={{animation:`staggerUp .3s ${si*80+100}ms ease both`}}
+              onMouseEnter={()=>{sndNav();setHov(s.id)}} onMouseLeave={()=>setHov(null)} onClick={sndSel}>
+              <div style={{width:'38px',height:'38px',borderRadius:'50%',border:`1px solid ${hov===s.id?'var(--t)':'var(--bd)'}`,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,background:'var(--bg)',boxShadow:hov===s.id?'0 0 12px rgba(0,212,212,.3)':undefined,transition:'all .15s'}}>
+                <span style={{fontSize:'20px',color:'var(--t)',textShadow:'0 0 6px var(--t)'}}>{s.icon}</span>
               </div>
-            </div>
-            <div style={{fontSize:'13px',color:hov===s.id?'var(--t)':'var(--vd)',border:'1px solid currentColor',padding:'3px 8px',flexShrink:0,transition:'color .15s'}}>{s.hint} ›</div>
-          </a>
-        ))}
-      </div>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{fontSize:'12px',color:'var(--vd)',letterSpacing:'1px',marginBottom:'1px'}}>{s.label}</div>
+                <div style={{fontSize:'20px',color:'var(--g)',textShadow:'0 0 5px rgba(0,255,136,.4)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>
+                  <DecryptText text={s.val} speed={18} delay={si*80+200}/>
+                </div>
+              </div>
+              <div style={{fontSize:'13px',color:hov===s.id?'var(--t)':'var(--vd)',border:'1px solid currentColor',padding:'3px 8px',flexShrink:0,transition:'color .15s'}}>{s.hint} ›</div>
+            </a>
+          ))}
+        </div>
+        <div className="sec-label" style={{marginTop:'4px'}}><span className="glowt">▤</span> DATAFILES // RESUME</div>
+        <div style={{display:'flex',flexDirection:'column',gap:'9px',paddingBottom:'8px'}}>
+          {RESUMES.map((r,i)=>{
+            const isHov=hovResume===r.id;
+            return(
+              <button key={r.id} style={{border:`1px solid ${isHov?'var(--t)':'var(--bd)'}`,background:isHov?'var(--t2)':'var(--pb)',
+                padding:'12px 16px',cursor:'none',display:'flex',alignItems:'center',gap:'14px',
+                transition:'all .15s',fontFamily:"'VT323',monospace",textAlign:'left',width:'100%',
+                animation:`staggerUp .3s ${i*80+420}ms ease both`,
+                boxShadow:isHov?'0 0 14px rgba(0,212,212,.15)':undefined}}
+                onClick={()=>{_openResume?.(r);sndSel();}}
+                onMouseEnter={()=>{setHovResume(r.id);sndNav();}}
+                onMouseLeave={()=>setHovResume(null)}>
+                <div style={{width:'40px',height:'40px',border:`1px solid ${isHov?'var(--t)':'var(--bd)'}`,
+                  background:'var(--bg)',display:'flex',alignItems:'center',justifyContent:'center',
+                  flexShrink:0,boxShadow:isHov?'0 0 10px rgba(0,212,212,.3)':undefined,transition:'all .15s'}}>
+                  <span style={{fontSize:'22px',color:'var(--t)',textShadow:'0 0 6px var(--t)'}}>▤</span>
+                </div>
+                <div style={{flex:1,minWidth:0}}>
+                  <div style={{fontSize:'12px',color:'var(--vd)',letterSpacing:'1px',marginBottom:'2px'}}>{r.sub}</div>
+                  <div className="px" style={{fontSize:'7px',color:isHov?'var(--t)':'var(--g)',
+                    textShadow:isHov?'0 0 6px var(--t)':'0 0 6px var(--g)',letterSpacing:'1px',transition:'color .15s'}}>{r.label}</div>
+                </div>
+                <div style={{fontSize:'15px',color:isHov?'var(--t)':'var(--vd)',border:'1px solid currentColor',
+                  padding:'3px 10px',flexShrink:0,transition:'color .15s',letterSpacing:'1px'}}>
+                  VIEW ›
+                </div>
+              </button>
+            );
+          })}
+        </div>
     </div>
   );
 };
@@ -1576,8 +1688,10 @@ const TweaksPanel=({vis})=>{
 const MainMenu=()=>{
   const [sel,setSel]=useState(null);
   const [creativeOpen,setCreativeOpen]=useState(false);
+  const [activeResume,setActiveResume]=useState(null);
   const [tweaksVis,setTweaksVis]=useState(false);
   const [now,setNow]=useState(new Date());
+  useEffect(()=>{_openResume=setActiveResume;return()=>{_openResume=null};},[]);
   useEffect(()=>{const t=setInterval(()=>setNow(new Date()),30000);return()=>clearInterval(t)},[]);
   useEffect(()=>{
     const h=e=>{
@@ -1652,6 +1766,7 @@ const MainMenu=()=>{
 
       {sel&&<ContentOverlay secId={sel} onClose={()=>setSel(null)}/>}
       {creativeOpen&&<CreativeArchive onClose={()=>setCreativeOpen(false)}/>}
+      {activeResume&&<ResumeModal resume={activeResume} onClose={()=>setActiveResume(null)}/>}
       <TweaksPanel vis={tweaksVis}/>
     </div>
   );
