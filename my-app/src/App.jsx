@@ -1510,7 +1510,7 @@ const RoleCycler=()=>{
     return()=>clearInterval(t);
   },[]);
   return(
-    <div className="glowt" style={{fontSize:'14px',marginTop:'3px',height:'18px',opacity:fade?0:1,transition:'opacity .35s',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',maxWidth:'140px',textAlign:'center'}}>
+    <div className="glowt" style={{fontSize:'16px',marginTop:'3px',height:'20px',opacity:fade?0:1,transition:'opacity .35s',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',maxWidth:'160px',textAlign:'center'}}>
       {D.roles[idx]}
     </div>
   );
@@ -1555,15 +1555,8 @@ const RadialMenu=({onSelect})=>{
           <div style={{position:'absolute',inset:0,borderRadius:'50%',background:'repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.15) 2px,rgba(0,0,0,0.15) 3px)',pointerEvents:'none'}}/>
           <div style={{position:'absolute',inset:0,borderRadius:'50%',background:'radial-gradient(ellipse at center,transparent 50%,rgba(0,255,136,0.08) 100%)',pointerEvents:'none'}}/>
         </div>
-        <div className="px glow" style={{fontSize:'6.5px',marginTop:'14px',letterSpacing:'1px'}}>MICHAEL W.</div>
+        <div className="px glow" style={{fontSize:'8px',marginTop:'14px',letterSpacing:'1px'}}>MICHAEL W.</div>
         <RoleCycler/>
-        <div style={{height:'18px',marginTop:'4px'}}>
-          {hov&&(
-            <div style={{fontSize:'13px',color:'var(--vd)',animation:'fadeIn .12s ease',letterSpacing:'1px'}}>
-              {SECS.find(s=>s.id===hov)?.sub}
-            </div>
-          )}
-        </div>
       </div>
       {SECS.map((s,i)=>{
         const p=getPos(s.angle);
@@ -1580,6 +1573,7 @@ const RadialMenu=({onSelect})=>{
               </span>
             </div>
             <div className="node-lbl" style={{marginTop:'7px'}}>{s.label}</div>
+            <div className="node-sub">{s.sub}</div>
           </div>
         );
       })}
@@ -1613,10 +1607,10 @@ const ContentOverlay=({secId,onClose})=>{
               </div>
             </div>
             <div>
-              <div className="px glow" style={{fontSize:'8px',letterSpacing:'1px'}}>
+              <div className="px glow" style={{fontSize:'10px',letterSpacing:'1px'}}>
                 <DecryptText text={sec?.label||''} speed={16}/>
               </div>
-              <div style={{fontSize:'15px',color:'var(--dm)',marginTop:'3px'}}>
+              <div style={{fontSize:'17px',color:'var(--dm)',marginTop:'3px'}}>
                 <TypeText text={sec?.sub||''} speed={28} delay={200}/>
               </div>
             </div>
